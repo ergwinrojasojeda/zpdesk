@@ -162,7 +162,7 @@ def insert_components_between_tags(lines, index_start, app_name, dist_dir, templ
     idx = 1
     for file_path in path.glob("**/*"):
         if file_path.is_file():
-            if file_path.name.lower() == f"{app_name}.exe".lower():
+            if file_path.name.lower() in (f"{app_name}.exe".lower(), "rustdesk.exe"):
                 continue
 
             subdir = str(file_path.parent.relative_to(path))
@@ -465,7 +465,7 @@ def init_global_vars(dist_dir, app_name, args):
     # ZPDesk: la compilación deja rustdesk.exe; el instalador lo lleva con el nombre del producto
     original = dist_dir.joinpath("rustdesk.exe")
     if not dist_app.exists() and original.exists():
-        original.rename(dist_app)
+        shutil.copy2(original, dist_app)
 
     def read_process_output(args):
         process = subprocess.Popen(
