@@ -67,7 +67,7 @@ A=flutter/android/app/src/main
 sed -i -E 's|android:label="RustDesk"|android:label="'$NOMBRE'"|; s|android:label="RustDesk Input"|android:label="'$NOMBRE' Input"|' $A/AndroidManifest.xml
 for f in $A/res/values*/strings.xml; do sed -i -E 's|RustDesk|'$NOMBRE'|g' "$f"; done
 for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do cp $M/android/mipmap-$d/*.png $A/res/mipmap-$d/; done
-sed -i -E 's|<color name="ic_launcher_background">#[0-9a-fA-F]+</color>|<color name="ic_launcher_background">#06113a</color>|' $A/res/values/ic_launcher_background.xml
+sed -i -E 's|<color name="ic_launcher_background">#[0-9a-fA-F]+</color>|<color name="ic_launcher_background">#FFFFFF</color>|' $A/res/values/ic_launcher_background.xml
 
 echo "ZPDesk: marca aplicada ($NOMBRE, $SERVIDOR, $PAQUETE)"
 

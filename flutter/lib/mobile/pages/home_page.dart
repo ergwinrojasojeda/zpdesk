@@ -103,9 +103,7 @@ class HomePageState extends State<HomePage> {
               }
             }),
           ),
-          body: _selectedIndex == 0
-              ? zpGate(_pages.elementAt(_selectedIndex))
-              : _pages.elementAt(_selectedIndex),
+          body: zpGate(_pages.elementAt(_selectedIndex)),
         ));
   }
 

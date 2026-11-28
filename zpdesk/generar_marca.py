@@ -12,8 +12,9 @@ b = io.BytesIO(); t(256).save(b, 'PNG')
 open(f'{D}/icon.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">'
     f'<image width="256" height="256" xlink:href="data:image/png;base64,{base64.b64encode(b.getvalue()).decode()}"/></svg>')
 # Android
-lum = src.convert('L').point(lambda v: max(0, min(255, (v - 45) * 5)))
-alfa = Image.composite(lum, Image.new('L', src.size, 0), src.getchannel('A'))
+# silueta de la Z (icono de notificación): sale de z.png, que tiene fondo transparente
+_z = Image.open(os.path.join(D, 'z.png')).convert('RGBA'); _z.thumbnail((int(src.width * .8),) * 2, Image.LANCZOS)
+alfa = Image.new('L', src.size, 0); alfa.paste(_z.getchannel('A'), ((src.width - _z.width) // 2, (src.height - _z.height) // 2))
 for nombre, lado in (('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)):
     c = f'{D}/android/mipmap-{nombre}'; os.makedirs(c, exist_ok=True)
     t(lado).save(f'{c}/ic_launcher.png')
