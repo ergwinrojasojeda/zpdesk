@@ -81,7 +81,7 @@ def make_parser():
         help='Connection type, e.g. "incoming", "outgoing". Default is empty, means incoming-outgoing',
     )
     parser.add_argument(
-        "--app-name", type=str, default="RustDesk", help="The app name."
+        "--app-name", type=str, default="ZPDesk", help="The app name."
     )
     parser.add_argument(
         "-v", "--version", type=str, default="", help="The app version."
@@ -93,7 +93,7 @@ def make_parser():
         "-m",
         "--manufacturer",
         type=str,
-        default="Purslane Tech Pte. Ltd.",
+        default="Zetrum Peru",
         help="The app manufacturer.",
     )
     return parser
@@ -462,6 +462,10 @@ def prepare_resources():
 
 def init_global_vars(dist_dir, app_name, args):
     dist_app = dist_dir.joinpath(app_name + ".exe")
+    # ZPDesk: la compilación deja rustdesk.exe; el instalador lo lleva con el nombre del producto
+    original = dist_dir.joinpath("rustdesk.exe")
+    if not dist_app.exists() and original.exists():
+        original.rename(dist_app)
 
     def read_process_output(args):
         process = subprocess.Popen(

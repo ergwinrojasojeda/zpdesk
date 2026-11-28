@@ -170,7 +170,7 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Local Port", "Лакальны порт"),
         ("Local Address", "Лакальны адрас"),
         ("Change Local Port", "Змяніць лакальны порт"),
-        ("setup_server_tip", "Для хутчэйшага падключэння наладзьце ўласны сервер."),
+        ("setup_server_tip", "Servidor de Zetrum Perú"),
         ("Too short, at least 6 characters.", "Занадта кароткі, мінімум 6 сімвалаў."),
         ("The confirmation is not identical.", "Пацвярджэнне не супадае."),
         ("Permissions", "Дазволы"),

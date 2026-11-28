@@ -70,3 +70,9 @@ for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do cp $M/android/mipmap-$d/*.png $A/res
 sed -i -E 's|<color name="ic_launcher_background">#[0-9a-fA-F]+</color>|<color name="ic_launcher_background">#06113a</color>|' $A/res/values/ic_launcher_background.xml
 
 echo "ZPDesk: marca aplicada ($NOMBRE, $SERVIDOR, $PAQUETE)"
+
+# Instalador MSI: nombre y código de actualización propios (si no, Windows lo toma como RustDesk)
+sed -i 's|"--app-name", type=str, default="RustDesk"|"--app-name", type=str, default="ZPDesk"|; s|default="Purslane Tech Pte. Ltd."|default="Zetrum Peru"|' res/msi/preprocess.py
+grep -q 'default="ZPDesk"' res/msi/preprocess.py || { echo "FALLO: nombre del MSI"; exit 1; }
+# Texto de la barra de estado: el servidor ya viene configurado
+sed -i 's|("setup_server_tip", "[^"]*")|("setup_server_tip", "Servidor de Zetrum Perú")|' src/lang/*.rs

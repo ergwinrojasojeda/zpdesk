@@ -170,7 +170,7 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Local Port", "Místní port"),
         ("Local Address", "Místní adresa"),
         ("Change Local Port", "Změnit místní port"),
-        ("setup_server_tip", "Rychlejší připojení získáte vytvořením si svého vlastního serveru"),
+        ("setup_server_tip", "Servidor de Zetrum Perú"),
         ("Too short, at least 6 characters.", "Příliš krátké, alespoň 6 znaků."),
         ("The confirmation is not identical.", "Kontrolní zadání se neshoduje."),
         ("Permissions", "Oprávnění"),
