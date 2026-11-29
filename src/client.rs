@@ -387,6 +387,11 @@ impl Client {
         ),
         (i32, String),
     )> {
+        // ZPDesk: el token de la cuenta no se manda al servidor de señal. El hbbs libre no hace el
+        // intercambio de llaves que el cliente exige cuando hay token, y la conexión moría con
+        // «Failed to secure tcp: deadline has elapsed». La cuenta se valida contra el panel, no en hbbs.
+        let _ = token;
+        let token = "";
         debug_assert!(peer == interface.get_id());
         interface.update_direct(None);
         interface.update_received(false);
